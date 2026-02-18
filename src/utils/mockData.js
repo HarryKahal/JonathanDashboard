@@ -2,10 +2,10 @@ export const shuffleArray = (array) => {
   const newArray = [...array];
   return newArray.map((hotel) => ({
     ...hotel,
-    price: hotel.price, // ±20
+    price: hotel.price + Number((Math.random() * 40 - 20)),
     rating:
       hotel.name === "Your Hotel"
-        ? Number(hotel.rating + 0.5).toFixed(2) // 
-        : Number((hotel.rating + (Math.random() * 0.4 - 0.2)).toFixed(2)), //
+      ? Math.min(5, Number((hotel.rating + 0.5).toFixed(2)))
+      : Math.min(5, Number((hotel.rating + Math.random() * 0.2).toFixed(2)))
   }));
 };

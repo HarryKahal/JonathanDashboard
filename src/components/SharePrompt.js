@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function SharePrompt({ currentWeek }) {
   const [showModal, setShowModal] = useState(false);
-  const [shownCurrentWeek, setShownCurrentWeek] = useState(1);
+  let shownCurrentWeek = useRef(1);
   useEffect(() => {
-    if (shownCurrentWeek + 2 == currentWeek) {
+    if (shownCurrentWeek.current + 2 === currentWeek) {
       setShowModal(true);
-      setShownCurrentWeek(currentWeek);
+      shownCurrentWeek.current = currentWeek;
     }
   }, [currentWeek]);
 
