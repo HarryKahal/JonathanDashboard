@@ -52,7 +52,7 @@ export default function SharePrompt({ currentWeek }) {
                 marginTop: "10px",
               }}
             >
-              Close
+              Share CSV
             </button>
           </div>
         </div>

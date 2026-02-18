@@ -8,8 +8,8 @@ function App() {
   const [currentWeek, setCurrentWeek] = useState(1);
   return (
     <div className="App" style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
-      <h1 style={{ textAlign: "center", color: "#333" }}>Weekly Insight</h1>
-      <h4 style={{ textAlign: "center", color: "#555" }}>Week {currentWeek}</h4>
+      <h1 style={{ textAlign: "center", color: "#333" }}>Jeff & Jonathan</h1>
+      <h3 style={{ textAlign: "center", color: "#333" }}>Weekly Insight : Week {currentWeek}</h3>
 
       <div style={{ margin: "20px 0" }}>
         <QuadrantChart currentWeek={currentWeek} />
