@@ -29,9 +29,9 @@ export default function ContextForm({ currentWeek }) {
   };
 
   return (
-    <div style={{ marginTop: "20px" }}>
+    <div style={{ marginTop: "20px", fontFamily: "Arial, sans-serif" }}>
       <label
-        style={{ display: "block", marginBottom: "8px", fontWeight: "bold" }}
+        style={{ display: "block", marginBottom: "8px", fontWeight: "bold", color: "#333" }}
       >
         Have you made any changes to your property in the last 3 months?
       </label>
@@ -39,28 +39,32 @@ export default function ContextForm({ currentWeek }) {
       <form onSubmit={handleSubmit}>
         <textarea
           value={input}
-          onChange={(e) => {
-            setInput(e.target.value);
-            setSaved(false);
-          }}
-          rows={4}
+          onChange={(e) => setInput(e.target.value)}
           style={{
             width: "100%",
-            padding: "8px",
-            borderRadius: "6px",
+            height: "100px",
+            marginBottom: "10px",
+            padding: "10px",
             border: "1px solid #ccc",
+            borderRadius: "5px",
+            fontFamily: "Arial, sans-serif",
           }}
-          placeholder="Type your response here..."
         />
-
-        <button type="submit">Submit</button>
+        <button
+          type="submit"
+          style={{
+            padding: "10px 20px",
+            backgroundColor: "#28a745",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+        >
+          Save
+        </button>
+        {saved && <span style={{ marginLeft: "10px", color: "green" }}>Response saved!</span>}
       </form>
-
-      {saved && (
-        <p style={{ marginTop: "10px", color: "green" }}>
-          Your response has been recorded.
-        </p>
-      )}
     </div>
   );
 }

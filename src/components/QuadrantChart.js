@@ -39,19 +39,23 @@ export default function QuadrantChart({ currentWeek }) {
   return (
     <ResponsiveContainer width="100%" height={400}>
       <ScatterChart>
-        <CartesianGrid />
-
-        <XAxis type="number" dataKey="price" name="Price" domain={[0, 300]} />
-
-        <YAxis type="number" dataKey="rating" name="Rating" domain={[0, 5]} />
-
+        <CartesianGrid strokeDasharray="3 3" stroke="#ccc" />
+        <XAxis type="number" dataKey="price" name="Price" stroke="#555" />
+        <YAxis type="number" dataKey="rating" name="Rating" stroke="#555" />
         <Tooltip cursor={{ strokeDasharray: "3 3" }} />
-
-        <ReferenceLine x={priceMid} stroke="black" />
-        <ReferenceLine y={ratingMid} stroke="black" />
-
-        <Scatter data={competitorsData} fill="#8884d8" />
-        <Scatter data={yourHotel} fill="red" />
+        <ReferenceLine x={priceMid} stroke="red" />
+        <ReferenceLine y={ratingMid} stroke="red" />
+        <Scatter
+          name="Your Hotel"
+          data={yourHotel}
+          fill="blue"
+          shape="star"
+        />
+        <Scatter
+          name="Competitors"
+          data={competitorsData}
+          fill="green"
+        />
       </ScatterChart>
     </ResponsiveContainer>
   );
